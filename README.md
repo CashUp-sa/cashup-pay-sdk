@@ -122,7 +122,20 @@ receives a `checkout.completed` webhook.
 
 **Self-host** — copy `paywithcashup.js` into your assets and serve it yourself.
 
-**npm** — coming soon. For now use the hosted script or vendor the file.
+**npm**
+
+```bash
+npm install cashup-pay-sdk
+```
+
+The script attaches `window.CashUpPay` on import (it's a browser global, not an ES export):
+
+```js
+import 'cashup-pay-sdk';
+// window.CashUpPay is now available
+```
+
+Or reference the file directly: `node_modules/cashup-pay-sdk/paywithcashup.js`.
 
 The script auto-initializes any `[data-cashup-button]` elements on the page
 (including ones added before `DOMContentLoaded`).

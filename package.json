@@ -35,5 +35,8 @@
     "url": "https://github.com/CashUp-sa/cashup-pay-sdk/issues"
   },
   "author": "CashUp",
-  "license": "MIT"
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
 }
