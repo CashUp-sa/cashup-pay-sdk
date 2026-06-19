@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pay with CashUp — redirect example</title>
+  </head>
+  <body style="font-family: system-ui; max-width: 420px; margin: 80px auto; padding: 0 16px">
+    <h1>Checkout</h1>
+    <p>Wireless Headphones — <strong>150.00 SAR</strong></p>
+
+    <!--
+      Your server already created a checkout session with your SECRET key and
+      returned `checkoutUrl`. Render it into the button below. Clicking sends the
+      shopper to the CashUp hosted checkout.
+    -->
+    <div
+      data-cashup-button
+      data-checkout-url="https://app.cashup.io/checkout/REPLACE_WITH_SESSION_TOKEN"
+      data-theme="light"
+      data-lang="en"
+    ></div>
+
+    <script src="https://app.cashup.io/sdk/v1/paywithcashup.js"></script>
+  </body>
+</html>

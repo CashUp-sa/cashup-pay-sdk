@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pay with CashUp — create-on-click example</title>
+  </head>
+  <body style="font-family: system-ui; max-width: 420px; margin: 80px auto; padding: 0 16px">
+    <h1>Checkout</h1>
+    <p>Wireless Headphones — <strong>150.00 SAR</strong></p>
+
+    <!--
+      Lazy model: the SDK POSTs to YOUR endpoint on click. Your endpoint creates
+      the session server-side (with your secret key) and returns { checkoutUrl };
+      the SDK then redirects. Use this when you don't want to pre-create sessions.
+    -->
+    <div data-cashup-button data-create-url="/api/cashup/create-session"></div>
+
+    <script src="https://app.cashup.io/sdk/v1/paywithcashup.js"></script>
+  </body>
+</html>

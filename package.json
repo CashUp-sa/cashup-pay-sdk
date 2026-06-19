@@ -1,0 +1,39 @@
+{
+  "name": "cashup-pay-sdk",
+  "version": "1.0.0",
+  "description": "Drop-in \"Pay with CashUp\" button for any website. Let shoppers pay from their CashUp wallet at your checkout.",
+  "main": "paywithcashup.js",
+  "unpkg": "paywithcashup.js",
+  "jsdelivr": "paywithcashup.js",
+  "type": "module",
+  "files": [
+    "paywithcashup.js",
+    "docs",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "echo \"No build step — paywithcashup.js is the distributable.\" && exit 0"
+  },
+  "keywords": [
+    "cashup",
+    "payments",
+    "wallet",
+    "checkout",
+    "saudi",
+    "sar",
+    "pay-with-cashup",
+    "sdk"
+  ],
+  "homepage": "https://github.com/CashUp-sa/cashup-pay-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CashUp-sa/cashup-pay-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CashUp-sa/cashup-pay-sdk/issues"
+  },
+  "author": "CashUp",
+  "license": "MIT"
+}
