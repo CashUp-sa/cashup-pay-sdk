@@ -87,7 +87,18 @@
   }
 
   function redirect(url) {
-    if (url) global.location.href = url;
+    if (!url) return;
+    // Checkout is always https (http only for local development), so a bad
+    // checkoutUrl can never run a javascript: link in the store's page.
+    var target;
+    try {
+      target = new URL(url, global.location.href);
+    } catch (e) {
+      return;
+    }
+    var local = target.hostname === 'localhost' || target.hostname === '127.0.0.1';
+    if (target.protocol !== 'https:' && !(target.protocol === 'http:' && local)) return;
+    global.location.href = target.href;
   }
 
   function extractCheckoutUrl(data) {
