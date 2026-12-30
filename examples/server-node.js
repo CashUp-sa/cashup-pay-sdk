@@ -17,19 +17,28 @@ const SECRET_KEY = process.env.CASHUP_SECRET_KEY; // sk_test_… / sk_live_…
 const WEBHOOK_SECRET = process.env.CASHUP_WEBHOOK_SECRET; // whsec_…
 const ORIGIN = process.env.PUBLIC_ORIGIN || 'http://localhost:3000';
 
+// Stand-in for your orders table. The price always comes from here: a shopper can
+// change anything the browser sends, including an amount.
+const orders = new Map([['ORDER-1001', { id: 'ORDER-1001', total: 150, paid: false }]]);
+const MAX_WEBHOOK_AGE_SECONDS = 300;
+
 // --- Create a checkout session (called by the SDK's data-create-url) ----------
 app.post('/api/cashup/create-session', express.json(), async (req, res) => {
+  // Find the shopper's order from your own session or cart, never a price they sent.
+  const order = orders.get(req.body?.orderId || 'ORDER-1001');
+  if (!order) return res.status(404).json({ error: 'Order not found' });
+
   const resp = await fetch(`${API_BASE}/api/v1/gateway/api/checkout-sessions`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${SECRET_KEY}`,
-      'Idempotency-Key': req.body.cartId || crypto.randomUUID(),
+      'Idempotency-Key': order.id,
     },
     body: JSON.stringify({
-      amount: req.body.amount ?? 150,
+      amount: order.total,
       currency: 'SAR',
-      orderRef: req.body.orderRef || `ORDER-${Date.now()}`,
+      orderRef: order.id,
       successUrl: `${ORIGIN}/success`,
       cancelUrl: `${ORIGIN}/cart`,
     }),
@@ -57,11 +66,19 @@ app.post(
       parts.v1 &&
       expected.length === parts.v1.length &&
       crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(parts.v1));
-    if (!ok) return res.status(401).json({ received: false });
+    const fresh = Math.abs(Date.now() / 1000 - Number(parts.t)) <= MAX_WEBHOOK_AGE_SECONDS;
+    if (!ok || !fresh) return res.status(401).json({ received: false });
 
     const event = JSON.parse(rawBody);
     if (event.type === 'checkout.completed') {
-      // ✅ Fulfill the order for event.data.orderRef — idempotent on event.id
+      // Fulfil only when the paid amount is the order's own total, and only once.
+      const order = orders.get(event.data.orderRef);
+      if (!order || Number(event.data.amount) !== order.total) {
+        console.error('Payment does not match an order:', event.data.orderRef);
+        return res.json({ received: true });
+      }
+      if (order.paid) return res.json({ received: true });
+      order.paid = true;
       console.log('Paid:', event.data.orderRef, event.data.amount, 'SAR');
     }
     res.json({ received: true });
