@@ -26,7 +26,7 @@ npm pack --dry-run                 # What npm would publish
 
 With `data-key`, the script also reads the merchant's theme, label and on/off switch from `GET /api/v1/gateway/config`. That call is best effort: if it fails the button must keep working.
 
-The server side is in CashUp-sa/Backend (the `gateway*` routes and the webhook dispatch service). `README.md` and `docs/WEBHOOKS.md` describe that contract to merchants, so check them against it when either changes.
+The server side lives in CashUp's own backend. `README.md` and `docs/WEBHOOKS.md` describe that contract to merchants, so check them against it when either changes.
 
 ## Rules for the script
 
@@ -40,5 +40,5 @@ The server side is in CashUp-sa/Backend (the `gateway*` routes and the webhook d
 
 Stores load the script from two places, and neither follows this repository by itself:
 
-- **`https://app.cashup.io/sdk/v1/paywithcashup.js`**, the recommended one, is a copy in CashUp-sa/Merchant at `public/sdk/v1/paywithcashup.js`. Copy the file there and deploy Merchant, or stores keep running the old script.
+- **`https://app.cashup.io/sdk/v1/paywithcashup.js`**, the recommended one, is a separate copy served by the CashUp dashboard. Copy the file there and deploy it, or stores keep running the old script.
 - **npm**: raise the version in `package.json` and `VERSION` in the script together, then publish.
